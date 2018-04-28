@@ -17,7 +17,6 @@ $ docker network create qa-test-net
 ```
 mkdir -p ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
 cd ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
-npm init
 sudo apt install node-gyp
-sudo npm install fabric-shim --save
+npm install
 ```
