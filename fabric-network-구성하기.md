@@ -1,13 +1,7 @@
-### fabric-example clone
-https://hyperledger-fabric.readthedocs.io/en/master/install.html#install-samples-binaries-and-docker-images
 
-### chaincode 작성하기
+### docker network 만들기
 ```
-mkdir -p ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
-cd ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
-npm init
-sudo apt install node-gyp
-sudo npm install fabric-shim --save
+$ docker network create qa-test-net
 ```
 
 
@@ -19,7 +13,11 @@ sudo npm install fabric-shim --save
   $ go run ../common/tools/cryptogen/main.go showtemplate > crypto-config.yaml
 ```
 
-### docker network 만들기
+### chaincode 작성하기
 ```
-$ docker network create qa-test-net
+mkdir -p ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
+cd ~/work/src/github.com/hyperledger/fabric/chaincode/emp-node
+npm init
+sudo apt install node-gyp
+sudo npm install fabric-shim --save
 ```
