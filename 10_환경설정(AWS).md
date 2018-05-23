@@ -38,6 +38,7 @@ cd ../
 git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/fabric-client-sample.git
 cd fabric-client-sample
 npm install
+```
   3) webconsole
 ```
 cd ../
@@ -49,5 +50,6 @@ npm install
 Default Env
   - fabric-client-samples/.env
   ```
-  
+IP 등 환경 설정???
+  ~/project/fabric-client-sample/network-profile/channel_11_perm/network
   ```
