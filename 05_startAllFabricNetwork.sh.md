@@ -11,20 +11,49 @@
   - KAFKA_ZOOKEEPER_CONNECT : zk1:2181
 
 ## run_orderer
+  ``
+  TAG=$1
+  name=$2
+  port=$3
+  msp_id=$4
+  org_name=$5
+  tls_enabled=$6
+  docker_network=$7
+  orderer_home=`pwd`/../provision/production/${name}
+  ```
+  ```
+  docker run -itd \
+   --name ${name} -p ${port}:7050 \
+   --network="${docker_network}" \
+   -e GRPC_TRACE=server_channel \
+   -e GRPC_VERBOSITY=error \
+   -e ORDERER_GENERAL_LEDGERTYPE=file \
+   -e ORDERER_FILELEDGER_LOCATION=/var/hyperledger/production/ \
+   -e ORDERER_GENERAL_LOGLEVEL=debug \
+   -e ORDERER_GENERAL_LISTENADDRESS=0.0.0.0 \
+   -e ORDERER_GENERAL_GENESISMETHOD=file \
+   -e ORDERER_GENERAL_GENESISFILE=/etc/hyperledger/configtx/genesis.block \
+   -e ORDERER_GENERAL_LOCALMSPID=${msp_id} \
+   -e ORDERER_GENERAL_LOCALMSPDIR=/etc/hyperledger/msp \
+   -e ORDERER_GENERAL_TLS_ENABLED=${tls_enabled} \
+   -e ORDERER_GENERAL_TLS_PRIVATEKEY=/etc/hyperledger/tls/server.key \
+   -e ORDERER_GENERAL_TLS_CERTIFICATE=/etc/hyperledger/tls/server.crt \
+   -e ORDERER_GENERAL_TLS_ROOTCAS=[/etc/hyperledger/tls/ca.crt] \
+   -e ORDERER_GENERAL_BATCHTIMEOUT=2s \
+   -e ORDERER_GENERAL_BATCHSIZE_MAXMESSAGECOUNT=1000 \
+   -e CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=${docker_network} \
+   -v `pwd`/../provision/production/${name}:/var/hyperledger/production/ \
+   -v `pwd`/../generated:/etc/hyperledger/configtx \
+   -v `pwd`/../generated/crypto/ordererOrganizations/${org_name}/orderers/${name}/msp:/etc/hyperledger/msp/ \
+   -v `pwd`/../generated/crypto/ordererOrganizations/${org_name}/orderers/${name}/tls:/etc/hyperledger/tls/ \
+   --workdir /opt/gopath/src/github.com/hyperledger/fabric/orderer \
+   hyperledger/fabric-orderer:$TAG \
+   orderer
+  ```
  1. ```run-orderer.sh $FABRIC_TAG orderer1 7050 org0 org0 true qa-test-net ```
-  - $1 : TAG
-  - $2 : name --> orderer1
-  - $3 : port --> 7050
-  - $4 : msp_id --> org0
-  - $5 : org_name --> org0
-  - $6 : tls_enabled --> true
-  - $7 : docker_network --> qa-test-net
-  - orderer_home = provision/production/${name}
-
  2. ```run-orderer.sh $FABRIC_TAG orderer2 8050 org0 org0 true qa-test-net ```
 
 ## run_couchdb
- 1. ```./run-couchdb.sh $COUCHDB_TAG couch1 5914 qa-test-net x86_64-1.0.3```
   ```
    TAG=${1}
    name=${2:-couch0}
@@ -42,12 +71,12 @@
     -v `pwd`/../provision/production/couchdb/$name/var/log:/opt/couchdb/var/log \
     hyperledger/fabric-couchdb:$TAG
   ```
+ 1. ```./run-couchdb.sh $COUCHDB_TAG couch1 5914 qa-test-net x86_64-1.0.3```
  2. ```./run-couchdb.sh $COUCHDB_TAG couch2 5924 qa-test-net x86_64-1.0.3```
  3. ```./run-couchdb.sh $COUCHDB_TAG couch5 5954 qa-test-net x86_64-1.0.3```
  4. ```./run-couchdb.sh $COUCHDB_TAG couch6 5964 qa-test-net x86_64-1.0.3```
 
 ## run_peer
- 1. ```./run-peer.sh $FABRIC_TAG peer1 7051 org1 org1 couch1 true peer1 true qa-test-net```
  ```
   TAG=${1}
   name=${2}                            # peer-container-name
@@ -106,12 +135,12 @@
    hyperledger/fabric-peer:$TAG \
    peer node start
  ```
+ 1. ```./run-peer.sh $FABRIC_TAG peer1 7051 org1 org1 couch1 true peer1 true qa-test-net```
  2. ```./run-peer.sh $FABRIC_TAG peer2 7061 org1 org1 couch2 false peer1 true qa-test-net```
  3. ```./run-peer.sh $FABRIC_TAG peer5 8051 org2 org2 couch5 true peer5 true qa-test-net```
  4. ```./run-peer.sh $FABRIC_TAG peer6 8061 org2 org2 couch6 false peer5 true qa-test-net```
 
 ## run_ca
- 1. ```./run-ca.sh ca1 7054 peer org1 false $CA_TAG```
  ```
   name=${1:-ca1}  # name of the container and CA server
   port=${2:-7054} # listening port for CA server
@@ -138,4 +167,5 @@
    hyperledger/fabric-ca:${fabric_version} \
    fabric-ca-server start -b admin2:admin1234
  ```
+ 1. ```./run-ca.sh ca1 7054 peer org1 false $CA_TAG```
  2. ```./run-ca.sh ca2 8054 peer org2 false $CA_TAG```
