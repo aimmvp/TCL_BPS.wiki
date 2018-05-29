@@ -112,4 +112,30 @@
 
 ## run_ca
  1. ```./run-ca.sh ca1 7054 peer org1 false $CA_TAG```
+ ```
+  name=${1:-ca1}  # name of the container and CA server
+  port=${2:-7054} # listening port for CA server
+  type=${3:-peer}  # 'peer' or 'orderer'
+  org_name=${4:-org1} # organization name
+  tls_enabled=${5:-${FABRIC_CA_SERVER_TLS_ENABLED:-false}} # TLS is enabled or not: true | false
+  fabric_version=$6
+ ```
+ ```
+  docker run -itd \
+   --name ${name} \
+   -p ${port}:7054 \
+   -e FABRIC_CA_SERVER_HOME=/etc/hyperledger/fabric-ca-server-home \
+   -e FABRIC_CA_SERVER_PORT=7054 \
+   -e FABRIC_CA_SERVER_DEBUG=${FABRIC_CA_SERVER_DEBUG:-false} \
+   -e FABRIC_CA_SERVER_TLS_ENABLED=${tls_enabled} \
+   -e FABRIC_CA_SERVER_CA_NAME=${name} \
+   -e FABRIC_CA_SERVER_CA_KEYFILE=/etc/hyperledger/fabric-ca-server/ca/${keyfile} \
+   -e FABRIC_CA_SERVER_CA_CERTFILE=/etc/hyperledger/fabric-ca-server/ca/${certfile} \
+   -e FABRIC_CA_SERVER_DB_TLS_ENABLED=false \
+   -e FABRIC_CA_SERVER_LDAP_ENABLED=false \
+   -v ${host_base_dir}/ca:/etc/hyperledger/fabric-ca-server/ca \
+   -v ${fabric_ca_server_home}:/etc/hyperledger/fabric-ca-server-home \
+   hyperledger/fabric-ca:${fabric_version} \
+   fabric-ca-server start -b admin2:admin1234
+ ```
  2. ```./run-ca.sh ca2 8054 peer org2 false $CA_TAG```
