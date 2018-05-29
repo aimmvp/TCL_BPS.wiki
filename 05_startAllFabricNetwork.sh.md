@@ -1,3 +1,21 @@
+## port mapping
+|Organization   |               | port  |
+| :-------------: |:-------------:| :-----|
+| org0          | Zookeeper(zk1) | 2181 |
+| org0          | Kafka(kafka1) | 9092:9999 |
+| org0          | Orderer(orderer1) | 7050 |
+| org0          | Orderer(orderer2) | 8050 |
+| org1          | CA(ca1) | 7054 |
+| org1          | Peer(peer1) | port:7051, chaincode listen port:7052, event port:7053 |
+| org1          | Couch DB(couch1) | 5914:5984 |
+| org1          | Peer(peer2) | port:7061, chaincode listen port:7062, event port:7063 |
+| org1          | Couch DB(couch2) | 5924:5984 |
+| org2          | CA(ca2) | 8054 |
+| org2          | Peer(peer5) | port:8051, chaincode listen port:8052, event port:8053 |
+| org2          | Couch DB(couch5) | 5954:5984 |
+| org2          | Peer(peer6) | port:8061, chaincode listen port:8062, event port:8063 |
+| org2          | Couch DB(couch6) | 5964:5984 |
+
 ## run_kafka_zookeeper
  1.  ```run-zookeeper.sh $KZ_TAG```
   - name : zk1
