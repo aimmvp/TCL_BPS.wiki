@@ -1,0 +1,115 @@
+## run_kafka_zookeeper
+ 1.  ```run-zookeeper.sh $KZ_TAG```
+  - name : zk1
+  - network : qa-test-net
+  - port : 2181
+ 2.  ```run-kafka.sh $KZ_TAG```
+  - name : kzfka1
+  - link : zk1
+  - network : qa-test-net
+  - port : 9092, 9999
+  - KAFKA_ZOOKEEPER_CONNECT : zk1:2181
+
+## run_orderer
+ 1. ```run-orderer.sh $FABRIC_TAG orderer1 7050 org0 org0 true qa-test-net ```
+  - $1 : TAG
+  - $2 : name --> orderer1
+  - $3 : port --> 7050
+  - $4 : msp_id --> org0
+  - $5 : org_name --> org0
+  - $6 : tls_enabled --> true
+  - $7 : docker_network --> qa-test-net
+  - orderer_home = provision/production/${name}
+
+ 2. ```run-orderer.sh $FABRIC_TAG orderer2 8050 org0 org0 true qa-test-net ```
+
+## run_couchdb
+ 1. ```./run-couchdb.sh $COUCHDB_TAG couch1 5914 qa-test-net x86_64-1.0.3```
+  ```
+   TAG=${1}
+   name=${2:-couch0}
+   port=${3:-5984}
+   docker_network=${4:-hyp-net}
+  ```
+  ```
+   docker run -itd \
+    --name $name \
+    --network="$docker_network" \
+    -p $port:5984 \
+    -e COUCHDB_USER=admin \
+    -e COUCHDB_PASSWORD=admin!@34 \
+    -v `pwd`/../provision/production/couchdb/$name/data:/opt/couchdb/data \
+    -v `pwd`/../provision/production/couchdb/$name/var/log:/opt/couchdb/var/log \
+    hyperledger/fabric-couchdb:$TAG
+  ```
+ 2. ```./run-couchdb.sh $COUCHDB_TAG couch2 5924 qa-test-net x86_64-1.0.3```
+ 3. ```./run-couchdb.sh $COUCHDB_TAG couch5 5954 qa-test-net x86_64-1.0.3```
+ 4. ```./run-couchdb.sh $COUCHDB_TAG couch6 5964 qa-test-net x86_64-1.0.3```
+
+## run_peer
+ 1. ```./run-peer.sh $FABRIC_TAG peer1 7051 org1 org1 couch1 true peer1 true qa-test-net```
+ ```
+  TAG=${1}
+  name=${2}                            # peer-container-name
+  port=${3}                            # peer-port
+  msp_id=${4}                          # peer msp id
+  org_name=${5}                        # peer org name
+  couchdb=${6}                         # couchdb-container-name
+  is_orgleader=${7}                    # is_orgleader
+  gossip_bootstrap=${8}                # bootstrap address
+  tls_enabled=${9}                     # tls enabled
+  docker_network=${10}                 # docker network
+  chaincode_listen_port=`expr ${port} + 1`
+  event_port=`expr ${port} + 2`
+  fabric_version=x86_64-1.0.3
+ ```
+ ```
+ docker run -itd \
+   --name ${name} \
+   --network="${docker_network}" \
+   -p ${port}:7051 \
+   -p ${chaincode_listen_port}:7052 \
+   -p ${event_port}:7053 \
+   -e CORE_LOGGING_LEVEL=debug \
+   -e CORE_NEXT=true \
+   -e CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock \
+   -e CORE_PEER_ID=${name} \
+   -e CORE_PEER_NETWORKID=${name} \
+   -e CORE_PEER_ADDRESS=${name}:7051 \
+   -e CORE_PEER_CHAINCODELISTENADDRESS=${name}:7052 \
+   -e CORE_PEER_ENDORSER_ENABLED=true \
+   -e CORE_PEER_LOCALMSPID=${msp_id} \
+   -e CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/msp/ \
+   -e CORE_PEER_GOSSIP_USELEADERELECTION=false \
+   -e CORE_PEER_GOSSIP_ORGLEADER=${is_orgleader} \
+   -e CORE_PEER_GOSSIP_EXTERNALENDPOINT=${name}:7051 \
+   -e CORE_PEER_GOSSIP_BOOTSTRAP=${gossip_bootstrap}:7051 \
+   -e CORE_PEER_GOSSIP_SKIPHANDSHAKE=true \
+   -e CORE_PEER_EVENTS_BUFFERSIZE=2000 \
+   -e CORE_PEER_EVENTS_TIMEOUT=20ms \
+   -e CORE_PEER_TLS_ENABLED=${tls_enabled} \
+   -e CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/tls/server.crt \
+   -e CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/tls/server.key \
+   -e CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/tls/ca.crt \
+   -e CORE_PEER_PROFILE_ENABLED=false \
+   -e CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=${docker_network} \
+   -e CORE_LEDGER_STATE_STATEDATABASE=CouchDB \
+   -e CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=${couchdb}:5984 \
+   -e CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin \
+   -e CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=admin!@34 \
+   -e CORE_LEDGER_STATE_HISTORYDATABASE=true \
+   -v /var/run/:/host/var/run/ \
+   -v `pwd`/../provision/production/${name}:/var/hyperledger/production/ \
+   -v `pwd`/../generated/crypto/peerOrganizations/${org_name}/peers/${name}/msp:/etc/hyperledger/msp \
+   -v `pwd`/../generated/crypto/peerOrganizations/${org_name}/peers/${name}/tls:/etc/hyperledger/tls \
+   --workdir /opt/gopath/src/github.com/hyperledger/fabric \
+   hyperledger/fabric-peer:$TAG \
+   peer node start
+ ```
+ 2. ```./run-peer.sh $FABRIC_TAG peer2 7061 org1 org1 couch2 false peer1 true qa-test-net```
+ 3. ```./run-peer.sh $FABRIC_TAG peer5 8051 org2 org2 couch5 true peer5 true qa-test-net```
+ 4. ```./run-peer.sh $FABRIC_TAG peer6 8061 org2 org2 couch6 false peer5 true qa-test-net```
+
+## run_ca
+ 1. ```./run-ca.sh ca1 7054 peer org1 false $CA_TAG```
+ 2. ```./run-ca.sh ca2 8054 peer org2 false $CA_TAG```
