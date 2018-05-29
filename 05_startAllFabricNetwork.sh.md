@@ -29,7 +29,7 @@
   - KAFKA_ZOOKEEPER_CONNECT : zk1:2181
 
 ## run_orderer
-  ``
+  ```
   TAG=$1
   name=$2
   port=$3
