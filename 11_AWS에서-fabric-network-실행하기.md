@@ -1,11 +1,20 @@
 ### 0. 사전점검 & fabric network source clone
  - docker network 목록 확인(qa-test-net)
  ```
- $ docker network ls
+s0wnd@s0wnd-ubuntu:~/project/TCL_BPS$ docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+80360ce1b4b0        bridge              bridge              local
+c3dccba84344        host                host                local
+095937be80e7        none                null                local
+487c90520708        qa-test-net         bridge              local
+ ```
+ - qa-test-net이 없으면
+ ```
+ $ docker network create qa-test-net 
  ```
  - 시스템 user ID 확인
  ```
- $ whoami  # blockchain
+ $ whoami  # s0wnd
  ```
  - fabric network source clone
  ```
