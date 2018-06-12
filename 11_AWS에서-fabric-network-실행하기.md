@@ -27,8 +27,34 @@ c3dccba84344        host                host                local
  ```
 ### 2. fabric network start
  - network 관련 user ID를 시스템 user ID로 변경(대상 : peers/run-peer.sh, cas/run-ca.sh, kafka/run-orderer.sh)
- - crypto
+ - execute_cryptogen.sh실행
+  ```
+  s0wnd@s0wnd-ubuntu:~/project/TCL_BPS/generated$ . execute_cryptogen.sh 
+  org1
+  org2
+  ```
+  * symbolic link ```crypto``` 생성됨
+  * ```cryptogen: 명령을 찾을 수 없습니다``` 에러가 날 경우,
+  ```
+  mkdir ~/project
+  cd ~/project
+  curl -sSL https://goo.gl/6wtTN5 | bash -s 1.1.0
+  sudo vi ~/.profile
+      export PATH=$PATH:$HOME/project/fabric-samples/bin
+  source ~/.profile
+  ```
+ - execute_configtxgen.sh실행
  - network start
  ```
+ $ cd ../
  $ ./startAllFabricNetwork.sh
  ```
+
+### 3. Webconsole 붙이기
+  - webconsole clone
+  ```
+  cd ~/project
+  git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/webconsole.git
+  cd webconsole
+  npm install
+  ```
