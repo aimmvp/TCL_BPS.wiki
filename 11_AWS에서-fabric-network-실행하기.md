@@ -44,6 +44,9 @@ c3dccba84344        host                host                local
   source ~/.profile
   ```
  - execute_configtxgen.sh실행
+ ```
+ $ ./execute_configtxgen.sh
+ ```
  - network start
  ```
  $ cd ../
