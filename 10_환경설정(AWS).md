@@ -25,33 +25,4 @@ sudo vi ~/.profile
     export PATH=$PATH:$HOME/project/fabric-samples/bin
 source ~/.profile
 ```
-5. Download TCL Sources
-  1) fabric common sdk
-```
-git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/skcc-fabric-common-sdk.git
-cd skcc-fabric-common-sdk
-npm install
-```
-  2) fabric client sample
-```
-cd ../
-git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/fabric-client-sample.git
-cd fabric-client-sample
-npm install
-```
-  3) webconsole
-```
-cd ../
-git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/webconsole.git
-cd webconsole
-npm install
-```
-
-Default Env
-  - fabric-client-samples/.env
-  ```
-IP 등 환경 설정???
-  ~/project/fabric-client-sample/network-profile/channel_11_perm/network
-  ```
-
-http://cyberx.tistory.com/188
+r
