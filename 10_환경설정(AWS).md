@@ -25,4 +25,3 @@ sudo vi ~/.profile
     export PATH=$PATH:$HOME/project/fabric-samples/bin
 source ~/.profile
 ```
-r
