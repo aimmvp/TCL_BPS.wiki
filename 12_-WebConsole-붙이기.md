@@ -39,7 +39,7 @@ $ cp -rf ./network/copy/* ./
  - ```webconsole/network-profile/channel_local/settings.json``` 확인 
    - 현재는 동일한 정보를 사용하여 수정할내용은 없음
    - registrar : org의 name, password 는 TCL_BPS/cas/run-ca.sh 에서 fabric-ca-server start 시에 입력
- - ```webconsole/network-profile/channel_local/channel_local.json``` 수정
+ - ```webconsole/network-profile/channel_local/channelConfig.json``` 수정
    - 서비스 실행 서버의 IP로 수정(169.59.90.135 --> 127.0.0.1 로 확인하면서 수정)
      ``` :%s/169.56.90.135/127.0.0.1/gc ```
 
