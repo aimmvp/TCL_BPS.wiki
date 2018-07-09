@@ -13,7 +13,7 @@ $ npm install
 $ cd network-profile
 $ cp -rf channel_11_perm/ channel_local
 $ cd channel_local
-$ rm -rf adminCerts/ tlsCerts/ channel.tx
+$ rm -rf adminCerts/ key/ tlsCerts/ channel.tx
 $ cd network
 $ rm -rf aaa.tar copy/
 $ cd channel-artifacts
