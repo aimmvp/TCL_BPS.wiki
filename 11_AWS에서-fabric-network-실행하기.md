@@ -52,12 +52,3 @@ c3dccba84344        host                host                local
  $ cd ../
  $ ./startAllFabricNetwork.sh
  ```
-
-### 3. Webconsole 붙이기
-  - webconsole clone
-  ```
-  cd ~/project
-  git clone http://ec2-13-125-176-69.ap-northeast-2.compute.amazonaws.com:3000/bps/webconsole.git
-  cd webconsole
-  npm install
-  ```
