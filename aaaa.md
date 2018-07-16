@@ -24,6 +24,11 @@ rm -rf channel_local
 cp ~/project/tcl_bps/generated/channel0.tx network/channel-artifacts/channel.tx
 cp -rf ~/project/tcl_bps/generated/crypto-config/* network/crypto-config/
 ```
+* 각 channel 별 경로에 들어가서 작업(channel1)
+```
+cp ~/project/tcl_bps/generated/channel1.tx network/channel-artifacts/channel.tx
+cp -rf ~/project/tcl_bps/generated/crypto-config/* network/crypto-config/
+```
 * channel_config.json 에서 channelName 수정
 ```
 vi channelConfig.json
