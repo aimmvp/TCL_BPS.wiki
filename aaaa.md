@@ -37,15 +37,10 @@ cp channel-artifacts/channel.tx copy/
 cp channel-artifacts/channel.tx copy/channel0.tx
 ```
 
-
-
-
-
-
-
-
-cd network
+* etc
+```
 ./copyForClientTool.sh
 cd ../
 cp -rf ./network/copy/* .
-
+rm channel0.tx
+```
