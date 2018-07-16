@@ -30,7 +30,7 @@ vi channelConfig.json
 "channelName": "channel0" 으로 수정
 ```
 
-* ```copyForClientTool.sh``` 수정
+* ```network/copyForClientTool.sh``` 수정
 ```
 cp channel-artifacts/channel.tx copy/
 -->
