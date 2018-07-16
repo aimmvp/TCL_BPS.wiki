@@ -49,3 +49,6 @@ cd ../
 cp -rf ./network/copy/* .
 mv channel0.tx channel.tx
 ```
+
+*.env 수정
+  - CLIENT_DEFAULT_CHANNEL_NETWORK=channel0 으로 수정
