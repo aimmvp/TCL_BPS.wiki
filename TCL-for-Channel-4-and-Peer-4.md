@@ -10,6 +10,8 @@ cd network-profile/channel_local
 rm -rf adminCerts/ key/ tlsCerts/ network/copy network/channel-artifacts/*.tx network/crypto-config/* channel.tx
 ```
 
+* channelConfig.json 수정
+
 * directory 이름을 기준으로 이후 프로세스가 진행되므로, 경로명 주의
 ```
 cp -rf channel_local channel0
