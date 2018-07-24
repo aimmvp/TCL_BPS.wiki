@@ -19,5 +19,8 @@ cd ../
 ```
 cd ~/project/webconsole
 npm install
+./
+./deleteWebconsole.sh
 ./copyTxFromTclBps.sh
+pm2 restart app
 ```
